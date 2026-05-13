@@ -1,0 +1,24 @@
+_target_: rl4co.models.zoo.scfo.SCFOModel
+
+baseline: "rollout"
+
+policy_kwargs:
+  embed_dim: 128
+  num_encoder_layers: 2
+  num_heads: 8
+  normalization: "batch"
+  feedforward_hidden: 512
+  use_graph_context: true
+  mask_inner: true
+  train_decode_type: "sampling"
+  val_decode_type: "greedy"
+  test_decode_type: "greedy"
+  # DSA encoder
+  pfim_hidden: 32
+  fusion_mode: "adaptive"
+  use_pfim_bias: true
+  # PDS decoder
+  potential_select_type: "gumbel_softmax"
+  eval_select_type: "argmax"
+  gumbel_temperature: 1.0
+  gumbel_hard: true

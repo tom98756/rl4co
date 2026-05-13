@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  rl4co:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rl4co-scfo:latest
+    container_name: rl4co-scfo
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - WANDB_API_KEY=${WANDB_API_KEY:-}
+    volumes:
+      - ./logs:/workspace/logs
+      - ./checkpoints:/workspace/checkpoints
+      - ./data:/workspace/data
+    shm_size: "8g"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Override command for training SCFO on MFPDP
+    command: >
+      python run.py
+      model=scfo
+      env=mfpdp
+      trainer.max_epochs=100
+      model.batch_size=512
+      model.val_batch_size=512
